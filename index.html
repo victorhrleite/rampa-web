@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="rampa-build" content="2026-12-30 22:21 -03 — gerador: passos clicáveis, rolagem automática e voltar sempre visível; botões Debian e LibreOffice; beta aberto, sem cadastro obrigatório, feedback sugerido, uso agregado transparente com visualizações de página, orgulhosamente feito no Debian">
+<meta name="rampa-build" content="2026-12-30 22:22 -03 — feedbacks expostos publicamente em #/feedbacks, sem e-mail, com ocultar no painel; gerador: passos clicáveis, rolagem automática e voltar sempre visível; botões Debian e LibreOffice; beta aberto, sem cadastro obrigatório, uso agregado transparente com visualizações de página, orgulhosamente feito no Debian">
 <!-- rampa web beta · build 2026-12-30 22:21 -03 · gerador com passos clicáveis e rolagem automática; botões Debian e LibreOffice; beta aberto, sem cadastro obrigatório, contagem de visualizações, feito no Debian -->
 <title>rampa — beta</title>
 <meta name="description" content="Rampa: sugestões de adaptação curricular para a Educação Inclusiva, a partir da BNCC e do universo que o aluno gosta. Versão de teste, beta.">
@@ -207,9 +207,9 @@ summary{font-weight:700;cursor:pointer;color:var(--ink)}
 <main id="app" tabindex="-1"></main>
 
 <footer id="footer">
-  <p><span class="wordmark">rampa</span><span class="star">★</span> <span class="beta-badge">beta</span> — versão de teste, aberta pra quem quiser usar e ainda sendo construída. Você pode usar sem cadastro e sem deixar e-mail. Para melhorar o Rampa, coletamos informações de uso de forma agregada (visualizações de página e contagens por disciplina, categoria e suporte, exportações e ferramentas), mesmo sem cadastro — sem texto livre e sem dado de aluno, como explicado na <a href="#/privacidade">página de privacidade</a>. Se quiser, conte o que achou: seu feedback molda a versão final.</p>
+  <p><span class="wordmark">rampa</span><span class="star">★</span> <span class="beta-badge">beta</span> — versão de teste, aberta pra quem quiser usar e ainda sendo construída. Você pode usar sem cadastro e sem deixar e-mail. Para melhorar o Rampa, coletamos informações de uso de forma agregada (visualizações de página e contagens por disciplina, categoria e suporte, exportações e ferramentas), mesmo sem cadastro — sem texto livre e sem dado de aluno, como explicado na <a href="#/privacidade">página de privacidade</a>. Se quiser, conte o que achou: seu feedback molda a versão final e fica exposto publicamente na <a href="#/feedbacks">página de feedbacks</a> — sem o seu e-mail, que nunca aparece.</p>
   <p>© RampaEdu. Os textos, as fichas, a estrutura e as ilustrações originais do Rampa são material próprio do Rampa: proibida a reprodução total ou parcial, a distribuição ou o uso comercial sem autorização prévia por escrito. O uso pessoal em sala de aula, com seus alunos, é permitido — é para isso que a ferramenta existe. Já as imagens livres do Wikimedia Commons seguem suas licenças Creative Commons (ou domínio público, quando indicado), com crédito e link da licença mantidos: quem reutilizar deve respeitar a licença de cada imagem. Para pedir autorização: <a href="mailto:profvictorleite@gmail.com">profvictorleite@gmail.com</a>.</p>
-  <p class="footer-nav"><a href="#/sobre">Sobre</a><a href="#/privacidade">Privacidade e reprodução</a><a href="#/creditos">Créditos e referências</a><a href="#/feedback">Enviar feedback</a></p>
+  <p class="footer-nav"><a href="#/sobre">Sobre</a><a href="#/privacidade">Privacidade e reprodução</a><a href="#/creditos">Créditos e referências</a><a href="#/feedback">Enviar feedback</a><a href="#/feedbacks">Feedbacks expostos</a></p>
   <p>Sugestões ou críticas? Me manda um e-mail! <a href="mailto:profvictorleite@gmail.com">profvictorleite@gmail.com</a></p>
   <p><a href="#/sobre">Orgulhosamente feito no Debian</a> — sistema operacional livre e gratuito.</p>
   <p><a class="btn small btn-debian" href="https://www.debian.org/" target="_blank" rel="noopener"><span class="debian-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3.4 0 5.5 3 5.5 7 0 4.6-2.4 8-5.5 8s-5.5-3.4-5.5-8C6.5 6 8.6 3 12 3z"/><path d="M12 10.6c1.8 0 3 1.7 3 3.9 0 2-1.3 3.5-3 3.5s-3-1.5-3-3.5c0-2.2 1.2-3.9 3-3.9z"/><circle cx="9.8" cy="7.7" r=".6" fill="currentColor" stroke="none"/><circle cx="14.2" cy="7.7" r=".6" fill="currentColor" stroke="none"/><path d="M10.9 9.1h2.2L12 10.4z" fill="#f5c518"/><path d="M6.8 10.6c-1 .8-1.6 2-1.7 3.3M17.2 10.6c1 .8 1.6 2 1.7 3.3"/></svg></span><span>Use Debian — livre e gratuito</span><span class="star" aria-hidden="true">★</span></a> <a class="btn small btn-livre" href="https://www.libreoffice.org/" target="_blank" rel="noopener"><span class="livre-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h6.5L18 8v12.5H7z"/><path d="M13.5 3.5V8H18z" fill="#f5c518"/><path d="M9.8 12h4.4M9.8 15.2h4.4"/></svg></span><span>Use LibreOffice — livre e gratuito</span><span class="star" aria-hidden="true">★</span></a></p>
@@ -5562,13 +5562,31 @@ function resetPassword(email){
   return client.auth.resetPasswordForEmail(email,{redirectTo:location.href.split("#")[0]})
     .then(function(r){if(r.error)throw r.error;return {};});
 }
+/* feedback EXPOSTO publicamente na página #/feedbacks: tipo, texto, nota,
+   nome (se a pessoa preencheu) e data. E-mail NUNCA aparece: a leitura
+   pública é pela função feedbacks_publicos() do Supabase, que não devolve
+   e-mail nem contexto — a tabela feedbacks continua fechada (só admin lê).
+   Se a função ainda não foi criada (SQL pendente), devolve lista vazia e a
+   página mostra o estado vazio, sem quebrar. */
+function publicFeedbacks(){
+  if(isDemo()){
+    var d=demoLoad();
+    return Promise.resolve(d.feedbacks.filter(function(f){return !f.oculto;}).slice().reverse()
+      .map(function(f){return {tipo:f.tipo,texto:f.texto,nome:f.nome||"",nota:f.nota||null,created_at:f.created_at};}));
+  }
+  if(!client)return Promise.resolve([]);
+  return client.rpc("feedbacks_publicos").then(function(r){
+    if(r.error)return [];
+    return r.data||[];
+  }).catch(function(){return [];});
+}
 /* feedback: {tipo:'critica|sugestao|elogio', texto, nota, contexto} */
 function sendFeedback(fb){
   var row={tipo:fb.tipo,texto:fb.texto,nota:fb.nota||null,contexto:fb.contexto||"",
     nome:(profile&&profile.nome)||fb.nome||"",email:(user&&user.email)||fb.email||""};
   if(isDemo()){
     var d=demoLoad();
-    d.feedbacks.push(Object.assign({id:"fb-"+Date.now(),created_at:new Date().toISOString(),lido:false},row));
+    d.feedbacks.push(Object.assign({id:"fb-"+Date.now(),created_at:new Date().toISOString(),lido:false,oculto:false},row));
     demoSave(d);return Promise.resolve({demo:true});
   }
   row.user_id=user?user.id:null;
@@ -5685,12 +5703,18 @@ function adminSetFeedbackRead(id,lido){
   return client.from("feedbacks").update({lido:lido}).eq("id",id)
     .then(function(r){if(r.error)throw r.error;return {};});
 }
+/* moderação da página pública: ocultar tira o feedback de #/feedbacks sem
+   apagar (spam, conteúdo impróprio, pedido de quem escreveu). */
+function adminSetFeedbackHidden(id,oculto){
+  if(isDemo()){var d=demoLoad();d.feedbacks.forEach(function(f){if(f.id===id)f.oculto=oculto;});demoSave(d);return Promise.resolve();}
+  return client.from("feedbacks").update({oculto:oculto}).eq("id",id)
+    .then(function(r){if(r.error)throw r.error;return {};});
+}
 window.RampaAuth={init:init,isDemo:isDemo,currentUser:currentUser,currentProfile:currentProfile,
   isApproved:isApproved,isAdmin:isAdmin,signUp:signUp,signIn:signIn,signOut:signOut,
-  resetPassword:resetPassword,sendFeedback:sendFeedback,sendWaitlist:sendWaitlist,sendGate:sendGate,logEvent:logEvent,onChange:onChange,
-  adminData:adminData,adminSetApproved:adminSetApproved,adminSetFeedbackRead:adminSetFeedbackRead};
+  resetPassword:resetPassword,sendFeedback:sendFeedback,publicFeedbacks:publicFeedbacks,sendWaitlist:sendWaitlist,sendGate:sendGate,logEvent:logEvent,onChange:onChange,
+  adminData:adminData,adminSetApproved:adminSetApproved,adminSetFeedbackRead:adminSetFeedbackRead,adminSetFeedbackHidden:adminSetFeedbackHidden};
 })();
-
 </script>
 <script>
 /* js/app.js */
@@ -5838,7 +5862,7 @@ function feedbackSugerido(){
 function sugestaoFeedbackHTML(){
   if(!feedbackSugerido())return "";
   return '<section class="card" id="sugestao-feedback"><h3>Conta pra gente como foi?</h3>'+
-  "<p>Você acabou de gerar uma atividade. Se quiser — sem obrigação nenhuma — deixe uma crítica, uma sugestão ou um elogio. É esse retorno de quem usa na sala de verdade que melhora o Rampa. Leva um minuto, não precisa de cadastro nem de e-mail, e nada fica bloqueado se você preferir seguir usando.</p>"+
+  "<p>Você acabou de gerar uma atividade. Se quiser — sem obrigação nenhuma — deixe uma crítica, uma sugestão ou um elogio. É esse retorno de quem usa na sala de verdade que melhora o Rampa. Leva um minuto, não precisa de cadastro nem de e-mail, e nada fica bloqueado se você preferir seguir usando. O feedback fica <strong>exposto publicamente</strong> na <a href=\"#/feedbacks\">página de feedbacks</a> — sem o seu e-mail, que nunca aparece.</p>"+
   '<p><a class="btn primary" href="#/feedback">Escrever feedback</a> '+
   '<button class="btn" id="btn-agora-nao">Agora não</button></p></section>';
 }
@@ -5866,7 +5890,7 @@ function viewHome(){
   "<h1>rampa<span class=\"star\">★</span> <span class=\"beta-badge\">beta</span></h1>"+
   '<p class="lead">'+esc(DESCRICAO)+"</p>"+
   '<div class="notice"><p><strong>Versão de teste — beta.</strong> '+esc(BETA_TEXTO)+'</p>'+
-  '<p><a class="btn primary" href="#/adaptar">Nova adaptação</a> <a class="btn" href="#/feedback">Enviar feedback</a> <a class="btn" href="#/lancamento">Avise-me no lançamento</a></p>'+
+  '<p><a class="btn primary" href="#/adaptar">Nova adaptação</a> <a class="btn" href="#/feedback">Enviar feedback</a> <a class="btn" href="#/feedbacks">Ver feedbacks</a> <a class="btn" href="#/lancamento">Avise-me no lançamento</a></p>'+
   '<p class="small">'+esc(USO_TEXTO)+'</p></div>'+
   alerts+
   '<a class="topic" href="#/adaptar" style="margin-top:1rem"><img src="'+banner("banner_plano")+'" alt="" style="height:170px"><div class="t-body"><h3>Nova adaptação</h3><p>Habilidade, perfis, obra de interesse e nível de apoio</p></div></a>'+
@@ -5955,7 +5979,7 @@ function viewEntrada(){
   '<label style="font-weight:400"><input type="checkbox" id="ent2-consent" style="width:auto"> Aceito receber um e-mail avisando do lançamento do Rampa. Finalidade única: esse aviso. Posso pedir para sair quando quiser. (É o consentimento que a LGPD pede — sem ele, a gente não guarda seu e-mail.)</label>'+
   '<button class="btn primary" type="submit">Avise-me no lançamento</button><p id="ent2-msg" role="status"></p>'+
   '<p class="small muted">Não quer deixar e-mail? Sem problema nenhum: é só começar a usar. O feedback também é sugestão, não obrigação — mas, se um dia quiser contar o que achou, ele ajuda demais.</p></form>'+
-  card("LGPD, sem juridiquês","<p>A Lei Geral de Proteção de Dados existe para proteger você, e aqui ela é simples de cumprir porque a gente coleta pouco — e conta o que coleta. <strong>Informações de uso agregadas</strong> (visualizações de página, quantas adaptações, de quais disciplinas e universos, exportações e ferramentas usadas) são coletadas mesmo sem cadastro, só em contagem, para saber o que funciona, o que trava e o que melhorar no beta. <strong>E-mail</strong>, só se você deixar por vontade própria, para o aviso de lançamento ou para uma conta opcional. E o <strong>feedback</strong> que você escrever, se quiser escrever.</p>"+
+  card("LGPD, sem juridiquês","<p>A Lei Geral de Proteção de Dados existe para proteger você, e aqui ela é simples de cumprir porque a gente coleta pouco — e conta o que coleta. <strong>Informações de uso agregadas</strong> (visualizações de página, quantas adaptações, de quais disciplinas e universos, exportações e ferramentas usadas) são coletadas mesmo sem cadastro, só em contagem, para saber o que funciona, o que trava e o que melhorar no beta. <strong>E-mail</strong>, só se você deixar por vontade própria, para o aviso de lançamento ou para uma conta opcional. E o <strong>feedback</strong> que você escrever, se quiser escrever — ele fica exposto publicamente na página de feedbacks, sem o seu e-mail.</p>"+
     "<p>O que <strong>nunca</strong> é coletado: dado de aluno. Cadastro de alunos por código, planos, diário, anotações e saúde mental ficam só no seu navegador, neste aparelho. Nada disso vai ao servidor. E nada é vendido ou compartilhado com terceiros — quem vê os dados do beta é a administração do beta, para ler os retornos e melhorar a ferramenta. Você pode pedir para ver, corrigir e excluir o que estiver guardado sobre você, a qualquer momento, pelo e-mail <a href=\"mailto:profvictorleite@gmail.com\">profvictorleite@gmail.com</a>.</p>")+
   card("E o software livre com isso?","<p>O Rampa nasce da cultura do software livre: o formato <strong>ODT</strong> é aberto e editável no LibreOffice, sem assinatura; as imagens vêm do <strong>Wikimedia Commons</strong>, livres, com as licenças <strong>Creative Commons</strong> citadas em cada uma; e a ferramenta recomenda tecnologias assistivas gratuitas e livres, para o professor não depender de assinatura para incluir.</p>"+
     "<p>Coletar contagens de uso no beta não contradiz nada disso — desde que seja dito abertamente, como está dito aqui. Software livre é sobre liberdade e transparência: você sabe o que é coletado, usa sem cadastro se preferir, e sai quando quiser.</p>")+
@@ -6029,7 +6053,7 @@ function viewConta(){
   "<p>Conta: <strong>"+(AUTH.isAdmin()?"administrador":"conta opcional do beta")+"</strong> — o Rampa funciona igual com ou sem conta.</p>"+
   '<p><a class="btn" href="#/feedback">Enviar feedback</a> '+(AUTH.isAdmin()?'<a class="btn" href="#/admin">Painel de administração</a> ':"")+
   '<button class="btn" id="btn-sair2">Sair</button></p></section>'+
-  card("O combinado do beta","<p>"+esc(BETA_TEXTO)+"</p><p>Depois de gerar uma atividade, o Rampa sugere — sem obrigar — que você conte como foi. Crítica, sugestão ou elogio: tudo ajuda, e nada fica bloqueado se você preferir não escrever.</p><p>"+esc(USO_TEXTO)+"</p>");
+  card("O combinado do beta","<p>"+esc(BETA_TEXTO)+"</p><p>Depois de gerar uma atividade, o Rampa sugere — sem obrigar — que você conte como foi. Crítica, sugestão ou elogio: tudo ajuda, e nada fica bloqueado se você preferir não escrever. O feedback fica exposto publicamente na <a href=\"#/feedbacks\">página de feedbacks</a>, sem o seu e-mail.</p><p>"+esc(USO_TEXTO)+"</p>");
   $("#btn-sair2").addEventListener("click",function(){AUTH.signOut().then(function(){location.hash="#/home";});});
 }
 
@@ -6037,7 +6061,8 @@ function viewConta(){
 function feedbackFormHTML(sugerido,contexto){
   var p=AUTH.currentProfile(),u=AUTH.currentUser();
   return '<div class="notice"><p><strong>Conta pra gente como foi?</strong> O Rampa está em beta, em versão de teste, e o retorno de quem usa na sala de verdade é o que melhora a ferramenta. Crítica, sugestão ou elogio: conte o que funcionou, o que travou e o que faltou.</p>'+
-    "<p>É uma sugestão, não uma obrigação: nada fica bloqueado, não precisa de cadastro nem de e-mail, e nome e e-mail aqui são opcionais — só servem se você quiser resposta.</p></div>"+
+    "<p>É uma sugestão, não uma obrigação: nada fica bloqueado, não precisa de cadastro nem de e-mail, e nome e e-mail aqui são opcionais.</p>"+
+    "<p><strong>Feedback exposto:</strong> o que você escrever fica <strong>público</strong> na <a href=\"#/feedbacks\">página de feedbacks</a>, para todo mundo ver o que quem testa está achando — tipo (crítica, sugestão ou elogio), texto, nota e o seu nome, se você preencher (ou o nome da sua conta, se estiver logado). <strong>Seu e-mail nunca aparece</strong>: ele só serve para contato, se você quiser resposta. Não quer assinar? Deixe o nome em branco e o feedback entra sem nome.</p></div>"+
   '<form id="f-feedback" class="card">'+
   '<label>O que você quer deixar?</label><div id="fb-tipos">'+
     ["critica|Crítica","sugestao|Sugestão","elogio|Elogio"].map(function(t){
@@ -6047,8 +6072,8 @@ function feedbackFormHTML(sugerido,contexto){
   '<p class="small muted" id="fb-conta">0 caracteres</p>'+
   '<label>Nota para esta experiência (opcional)</label><div id="fb-notas">'+
     [1,2,3,4,5].map(function(n){return '<button type="button" class="chip" data-nota="'+n+'">'+n+" ★</button>";}).join("")+"</div>"+
-  (u?"":'<label for="fb-nome">Seu nome (opcional)</label><input id="fb-nome" type="text" autocomplete="name">'+
-        '<label for="fb-email">Seu e-mail (opcional, só se quiser resposta)</label><input id="fb-email" type="email" autocomplete="email">')+
+  (u?"":'<label for="fb-nome">Seu nome (opcional — aparece junto do feedback público)</label><input id="fb-nome" type="text" autocomplete="name">'+
+        '<label for="fb-email">Seu e-mail (opcional, só se quiser resposta — nunca aparece no site)</label><input id="fb-email" type="email" autocomplete="email">')+
   (contexto?'<p class="small muted">Contexto do retorno: '+esc(contexto)+"</p>":"")+
   '<button class="btn primary" type="submit">Enviar feedback</button><p id="fb-msg" role="status"></p></form>';
 }
@@ -6074,7 +6099,7 @@ function bindFeedbackForm(contexto,aoEnviar){
       nome:($("#fb-nome")||{}).value||"",email:($("#fb-email")||{}).value||""})
       .then(function(){
         S.gate.ultimoFeedback=new Date().toISOString().slice(0,10);save();
-        msg.innerHTML="<strong>Recebido. Obrigado de verdade.</strong> É esse retorno que melhora o Rampa.";
+        msg.innerHTML="<strong>Recebido. Obrigado de verdade.</strong> É esse retorno que melhora o Rampa — e ele fica exposto na <a href=\"#/feedbacks\">página de feedbacks</a>, sem o seu e-mail.";
         toast("Feedback enviado. Obrigado!");
         if(aoEnviar)setTimeout(aoEnviar,900);
       }).catch(function(err){msg.textContent="Não deu para enviar: "+err.message;});
@@ -6082,8 +6107,56 @@ function bindFeedbackForm(contexto,aoEnviar){
 }
 function viewFeedback(){
   app.innerHTML="<h1>Feedback <span class=\"beta-badge\">beta</span></h1>"+
-    feedbackFormHTML(false,S.gate.ultimoContexto||"");
+    feedbackFormHTML(false,S.gate.ultimoContexto||"")+
+    '<section class="card"><h3>Feedbacks de quem já testou</h3>'+
+    '<p>Tudo o que chega fica exposto aqui embaixo e na <a href="#/feedbacks">página de feedbacks</a> — crítica, sugestão e elogio, sem esconder nada. Só o e-mail de quem escreveu nunca aparece.</p>'+
+    '<div id="fb-publicos"><p class="muted">Carregando os feedbacks…</p></div></section>';
   bindFeedbackForm(S.gate.ultimoContexto||"",null);
+  renderPublicFeedbacks("#fb-publicos");
+}
+/* ---------- feedbacks expostos (públicos, sem e-mail) ---------- */
+function publicFeedbacksHTML(list,filtro){
+  var rotulos={critica:"Crítica",sugestao:"Sugestão",elogio:"Elogio"};
+  var visiveis=list.filter(function(f){return filtro==="todos"||f.tipo===filtro;});
+  if(!list.length)return '<p class="muted">Os feedbacks aparecem aqui. Ainda não há nenhum para mostrar — seja a primeira pessoa a contar como foi.</p>'+
+    '<p><a class="btn primary" href="#/feedback">Escrever feedback</a></p>';
+  if(!visiveis.length)return '<p class="muted">Nenhum feedback neste filtro ainda.</p>';
+  return visiveis.map(function(f){
+    var data=String(f.created_at||"").slice(0,10).split("-").reverse().join("/");
+    return '<article class="plan-section"><p><span class="chip sel">'+esc(rotulos[f.tipo]||f.tipo)+"</span>"+
+      (f.nota?" <strong>"+esc(String(f.nota))+" ★</strong>":"")+
+      ' <span class="muted small">'+esc(f.nome||"quem testou o beta")+(data?" · "+esc(data):"")+"</span></p>"+
+      "<p style=\"color:var(--ink)\">"+esc(f.texto)+"</p></article>";
+  }).join("");
+}
+function renderPublicFeedbacks(seletor){
+  var box=$(seletor);if(!box)return;
+  AUTH.publicFeedbacks().then(function(list){
+    if(!document.body.contains(box))return;
+    var porTipo={critica:0,sugestao:0,elogio:0};
+    list.forEach(function(f){if(porTipo[f.tipo]!=null)porTipo[f.tipo]++;});
+    box.innerHTML=
+      (list.length?'<p class="muted">'+list.length+(list.length===1?" feedback exposto":" feedbacks expostos")+
+        " — "+porTipo.critica+" crítica(s), "+porTipo.sugestao+" sugestão(ões), "+porTipo.elogio+" elogio(s). Do mais recente para o mais antigo.</p>":"")+
+      (list.length?'<div id="fb-publicos-filtros">'+["todos|Todos","critica|Críticas","sugestao|Sugestões","elogio|Elogios"].map(function(t){
+        var v=t.split("|");return '<button class="chip'+(v[0]==="todos"?" sel":"")+'" data-filtro-publico="'+v[0]+'">'+v[1]+"</button>";}).join("")+"</div>":"")+
+      '<div id="fb-publicos-lista">'+publicFeedbacksHTML(list,"todos")+"</div>";
+    box.querySelectorAll("[data-filtro-publico]").forEach(function(b){
+      b.addEventListener("click",function(){
+        box.querySelectorAll("[data-filtro-publico]").forEach(function(x){x.classList.toggle("sel",x===b);});
+        box.querySelector("#fb-publicos-lista").innerHTML=publicFeedbacksHTML(list,b.dataset.filtroPublico);
+      });
+    });
+  }).catch(function(){
+    if(document.body.contains(box))box.innerHTML='<p class="muted">Os feedbacks aparecem aqui. Não deu para carregar agora — tente de novo em instantes.</p>';
+  });
+}
+function viewFeedbacks(){
+  app.innerHTML="<h1>Feedbacks <span class=\"beta-badge\">beta</span></h1>"+
+  '<div class="notice"><p><strong>Feedback exposto, sem maquiagem.</strong> Tudo o que quem testa o Rampa escreve — crítica, sugestão ou elogio — fica público aqui, do jeito que chegou. É assim que a ferramenta melhora: à vista de todo mundo.</p>'+
+  "<p>O que aparece: tipo, texto, nota e o nome, se a pessoa preencheu. <strong>O e-mail de quem escreveu nunca aparece</strong> — ele só serve para contato. Quer deixar o seu? <a href=\"#/feedback\">Escrever feedback</a>.</p></div>"+
+  '<section class="card"><div id="fb-publicos"><p class="muted">Carregando os feedbacks…</p></div></section>';
+  renderPublicFeedbacks("#fb-publicos");
 }
 /* ---------- sobre, privacidade, créditos ---------- */
 function viewSobre(){
@@ -6092,7 +6165,7 @@ function viewSobre(){
   '<section class="card"><p class="kicker">oi, professor, professora e professore!</p><p>'+esc(DESCRICAO)+"</p>"+
   paras(DOCS.sobreText||"")+"</section>"+
   card("Versão de teste — beta","<p>"+esc(BETA_TEXTO)+"</p>"+
-    '<p><a class="btn primary" href="#/adaptar">Nova adaptação</a> <a class="btn" href="#/feedback">Enviar feedback</a> <a class="btn" href="#/lancamento">Avise-me no lançamento</a></p>'+
+    '<p><a class="btn primary" href="#/adaptar">Nova adaptação</a> <a class="btn" href="#/feedback">Enviar feedback</a> <a class="btn" href="#/feedbacks">Ver feedbacks</a> <a class="btn" href="#/lancamento">Avise-me no lançamento</a></p>'+
     '<p class="small">'+esc(USO_TEXTO)+'</p>')+
   card("Reprodução e direitos","<p>© RampaEdu. Os textos, as fichas, a estrutura e as ilustrações originais do Rampa são material próprio do Rampa: <strong>proibida a reprodução total ou parcial, a distribuição ou o uso comercial sem autorização prévia por escrito</strong>.</p>"+
     "<p>O <strong>uso pessoal em sala de aula</strong> por quem usa o Rampa — gerar atividades e usar com seus alunos — é permitido e incentivado: é para isso que a ferramenta existe.</p>"+
@@ -6110,17 +6183,17 @@ function viewSobre(){
 function viewPrivacidade(){
   app.innerHTML="<h1>Privacidade e reprodução <span class=\"beta-badge\">beta</span></h1>"+
   '<section class="card"><h3>O combinado do beta</h3><p>'+esc(BETA_TEXTO)+"</p>"+
-  "<p>Depois de gerar uma atividade, o Rampa <strong>sugere</strong> — sem obrigar — que você conte como foi: crítica, sugestão ou elogio. Nada fica bloqueado para quem prefere só usar. E as informações de uso do beta são coletadas de forma agregada, como explicado aqui embaixo, abertamente.</p></section>"+
+  "<p>Depois de gerar uma atividade, o Rampa <strong>sugere</strong> — sem obrigar — que você conte como foi: crítica, sugestão ou elogio. Nada fica bloqueado para quem prefere só usar. Quem escreve sabe antes de enviar: o feedback fica <strong>exposto publicamente</strong> na <a href=\"#/feedbacks\">página de feedbacks</a> (tipo, texto, nota e nome, se preencher) — <strong>o e-mail nunca aparece</strong>. E as informações de uso do beta são coletadas de forma agregada, como explicado aqui embaixo, abertamente.</p></section>"+
   '<section class="card"><h3>O que fica no seu navegador (e nunca sai daí)</h3>'+
   "<p>Cadastro de alunos por código, planos, diário de bordo, anotações, PEI, saúde mental do professor e tudo o que você cria no Rampa ficam guardados <strong>só neste navegador</strong>, neste aparelho. Nada disso é enviado ao servidor, nunca. Por isso também pedimos: aluno sempre por <strong>código inventado</strong>, nunca nome real.</p></section>"+
   '<section class="card"><h3>Informações de uso: coletadas, agregadas e ditas abertamente</h3>'+
   "<p>Para melhorar o Rampa durante o beta, a gente <strong>coleta informações de uso</strong> — e faz questão de dizer isso na frente, não escondido em letra miúda. É só <strong>contagem agregada</strong>: visualizações de página, quantas adaptações são geradas (por disciplina, categoria cultural e nível de suporte), quantas exportações em PDF/ODT acontecem e quais ferramentas são usadas. Isso é coletado <strong>mesmo sem cadastro e sem e-mail</strong>, porque é o uso da ferramenta que mostra o que funciona e o que trava.</p>"+
   "<p>O que <strong>não</strong> entra nessa coleta: texto livre, nome, código ou dado de aluno, conteúdo das suas adaptações, anotações ou saúde mental. Sem venda de dados, sem compartilhamento com terceiros, sem propaganda. Quem vê essas contagens é a administração do beta, num painel restrito, para melhorar a ferramenta. Ninguém mais.</p></section>"+
   '<section class="card"><h3>E-mail e cadastro: opcionais — e a LGPD</h3>'+
-  "<p><strong>Ninguém precisa deixar e-mail nem fazer cadastro para usar o Rampa.</strong> E-mail só é guardado se você deixar por vontade própria, em dois casos: para <strong>ser avisado no lançamento</strong> (finalidade única: um aviso, sem spam) ou para criar uma <strong>conta opcional</strong> do beta. No feedback, nome e e-mail também são opcionais — só servem se você quiser resposta.</p>"+
+  "<p><strong>Ninguém precisa deixar e-mail nem fazer cadastro para usar o Rampa.</strong> E-mail só é guardado se você deixar por vontade própria, em dois casos: para <strong>ser avisado no lançamento</strong> (finalidade única: um aviso, sem spam) ou para criar uma <strong>conta opcional</strong> do beta. No feedback, nome e e-mail também são opcionais: o nome, se você preencher, aparece junto do feedback público; o e-mail nunca aparece no site e só serve se você quiser resposta.</p>"+
   "<p>Isso é a <strong>LGPD</strong> (Lei Geral de Proteção de Dados, Lei nº 13.709/2018) funcionando do jeito que ela foi pensada: coleta mínima, finalidade clara, transparência sobre as contagens de uso e <strong>consentimento</strong> seu antes de guardar seu e-mail. Seus direitos, sem burocracia: você pode <strong>pedir para ver</strong> o que está guardado sobre você, <strong>corrigir</strong> o que estiver errado e <strong>pedir a exclusão</strong> do seu e-mail, da conta e dos feedbacks, a qualquer momento. É só mandar um e-mail para <a href=\"mailto:profvictorleite@gmail.com\">profvictorleite@gmail.com</a>. A gente apaga e confirma.</p></section>"+
   '<section class="card"><h3>O que vai ao servidor do beta</h3>'+
-  "<p>Só três coisas: <strong>contagens de uso agregadas</strong> (visualizações de página, adaptações por disciplina, categoria e suporte, exportações, ferramentas — coletadas mesmo sem cadastro, sem texto livre e sem dado de aluno), o <strong>feedback</strong> que você escrever se quiser (crítica, sugestão ou elogio, com o contexto do que você tinha gerado — disciplina, categoria, suporte; nome e e-mail opcionais) e, apenas se você deixar, seu <strong>e-mail</strong> para o aviso de lançamento ou sua <strong>conta opcional</strong> (nome e e-mail). Sem código de aluno, sem dado de aluno — nunca.</p></section>"+
+  "<p>Só três coisas: <strong>contagens de uso agregadas</strong> (visualizações de página, adaptações por disciplina, categoria e suporte, exportações, ferramentas — coletadas mesmo sem cadastro, sem texto livre e sem dado de aluno), o <strong>feedback</strong> que você escrever se quiser (crítica, sugestão ou elogio, com o contexto do que você tinha gerado — disciplina, categoria, suporte; nome e e-mail opcionais). O feedback fica <strong>exposto publicamente</strong> na página de feedbacks — tipo, texto, nota e nome, se preencher; o contexto e o e-mail ficam só com a administração e nunca aparecem e, apenas se você deixar, seu <strong>e-mail</strong> para o aviso de lançamento ou sua <strong>conta opcional</strong> (nome e e-mail). Sem código de aluno, sem dado de aluno — nunca.</p></section>"+
   '<section class="card"><h3>Rampa e software livre</h3>'+
   "<p>O Rampa nasce da cultura do <strong>software livre</strong>: conhecimento feito para circular, sem trancar o professor numa assinatura. O formato <strong>ODT</strong> das exportações é aberto — abre e edita no LibreOffice, de graça, hoje e daqui a vinte anos. As imagens vêm do <strong>Wikimedia Commons</strong>, livres, com as licenças <strong>Creative Commons</strong> citadas em cada uma, porque crédito é parte da liberdade. E as tecnologias assistivas recomendadas são gratuitas e, sempre que possível, livres: acessibilidade não pode depender de mensalidade.</p>"+
   "<p>Coletar contagens de uso no beta não contradiz nada disso — desde que seja com transparência, como aqui: você sabe o que é coletado, usa sem cadastro se preferir, deixa e-mail só se quiser e sai quando quiser. Saber como a ferramenta é usada é o que permite corrigir o que trava e construí-la junto com quem usa — que é, no fundo, o espírito do software livre aplicado à escola.</p>"+
@@ -6186,7 +6259,8 @@ function viewAdmin(){
     '<section class="card"><h3>Últimos cadastros</h3>'+d.profiles.slice(0,15).map(function(p){
         return "<p>"+esc(p.nome||"")+" · "+esc(p.email)+" · "+(p.aprovado?"aprovado":"pendente")+(p.is_admin?" · admin":"")+" · "+esc(String(p.created_at||"").slice(0,10))+"</p>";}).join("")+"</section>"+
     '<section class="card"><h3>Feedbacks — crítica '+porTipo.critica+" · sugestão "+porTipo.sugestao+" · elogio "+porTipo.elogio+"</h3>"+
-      '<div id="fb-filtros">'+["todos|Todos","critica|Críticas","sugestao|Sugestões","elogio|Elogios","naolidos|Não lidos"].map(function(t){
+      '<p class="small muted">Os feedbacks ficam <strong>expostos publicamente</strong> em <a href="#/feedbacks">#/feedbacks</a> (tipo, texto, nota e nome — e-mail e contexto nunca aparecem). <strong>Ocultar do site</strong> tira um feedback da página pública sem apagar: use para spam, conteúdo impróprio ou a pedido de quem escreveu.</p>'+
+      '<div id="fb-filtros">'+["todos|Todos","critica|Críticas","sugestao|Sugestões","elogio|Elogios","naolidos|Não lidos","ocultos|Ocultos do site"].map(function(t){
         var v=t.split("|");return '<button class="chip'+(v[0]==="todos"?" sel":"")+'" data-filtro="'+v[0]+'">'+v[1]+"</button>";}).join("")+"</div>"+
       '<div id="fb-lista"></div></section>'+
     '<section class="card"><h3>E-mails deixados na antiga tela de entrada ('+((d.gate||[]).length)+')</h3>'+
@@ -6208,18 +6282,29 @@ function viewAdmin(){
       var list=d.feedbacks.filter(function(f){
         if(filtro==="todos")return true;
         if(filtro==="naolidos")return !f.lido;
+        if(filtro==="ocultos")return !!f.oculto;
         return f.tipo===filtro;});
       $("#fb-lista").innerHTML=list.length?list.map(function(f){
         return '<article class="plan-section"><p><strong>'+esc({critica:"Crítica",sugestao:"Sugestão",elogio:"Elogio"}[f.tipo]||f.tipo)+"</strong>"+
           (f.nota?" · "+f.nota+" ★":"")+" · "+esc(f.nome||"")+" ("+esc(f.email||"")+") · "+esc(String(f.created_at||"").slice(0,10))+
-          (f.contexto?"<br><span class=\"muted small\">Contexto: "+esc(f.contexto)+"</span>":"")+"</p>"+
+          (f.contexto?"<br><span class=\"muted small\">Contexto: "+esc(f.contexto)+"</span>":"")+
+          (f.oculto?"<br><span class=\"muted small\"><strong>Oculto do site</strong> — não aparece na página pública de feedbacks.</span>":"")+"</p>"+
           "<p style=\"color:var(--ink)\">"+esc(f.texto)+"</p>"+
-          '<button class="btn small" data-lido="'+esc(f.id)+'">'+(f.lido?"Marcar como não lido":"Marcar como lido")+"</button></article>";
+          '<button class="btn small" data-lido="'+esc(f.id)+'">'+(f.lido?"Marcar como não lido":"Marcar como lido")+"</button> "+
+          '<button class="btn small" data-oculto="'+esc(f.id)+'">'+(f.oculto?"Mostrar no site":"Ocultar do site")+"</button></article>";
       }).join(""):'<p class="muted">Nenhum feedback neste filtro.</p>';
       document.querySelectorAll("[data-lido]").forEach(function(b){
         b.addEventListener("click",function(){
           var f=d.feedbacks.filter(function(x){return x.id===b.dataset.lido;})[0];
           AUTH.adminSetFeedbackRead(b.dataset.lido,!(f&&f.lido)).then(viewAdmin);
+        });
+      });
+      document.querySelectorAll("[data-oculto]").forEach(function(b){
+        b.addEventListener("click",function(){
+          var f=d.feedbacks.filter(function(x){return x.id===b.dataset.oculto;})[0];
+          AUTH.adminSetFeedbackHidden(b.dataset.oculto,!(f&&f.oculto))
+            .then(function(){toast(f&&f.oculto?"Feedback de volta à página pública.":"Feedback oculto da página pública.");viewAdmin();})
+            .catch(function(err){toast("Não deu para ocultar/mostrar: "+err.message+" (o SQL dos feedbacks expostos já foi rodado?)");});
         });
       });
     }
@@ -7536,7 +7621,7 @@ var ROUTES={
   "coordenacao":viewCoordenacao,"oficina":viewOficina,"familia":viewFamilia,
   "professor":viewProfessor,"saude":viewSaude,"carta":viewCarta,"qr":viewQr,
   "sobre":viewSobre,"privacidade":viewPrivacidade,"creditos":viewCreditos,
-  "feedback":viewFeedback,"cadastro":viewCadastro,"entrar":viewEntrar,
+  "feedback":viewFeedback,"feedbacks":viewFeedbacks,"cadastro":viewCadastro,"entrar":viewEntrar,
   "aguardando":viewAguardando,"entrada":viewEntrada,"conta":viewConta,"admin":viewAdmin,"lancamento":viewLancamento
 };
 function route(){
