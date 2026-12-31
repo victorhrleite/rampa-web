@@ -37,15 +37,20 @@ p{color:var(--muted);margin:.4em 0}
 /* topbar */
 #topbar{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--soft);display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.2rem;padding:.7rem 1.2rem}
 .brand{font-size:1.5rem;text-decoration:none}
-#topnav{display:flex;flex-wrap:wrap;gap:.4rem 1rem;align-items:center;flex:1}
-#topnav a{text-decoration:none;font-weight:600;color:var(--muted)}
-#topnav a:hover,#topnav a.on{color:var(--ink)}
-#topnav .nav-feedback{color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:.15rem .8rem;background:var(--star-soft)}
+#topnav{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;flex:1}
+#topnav a{text-decoration:none;font-weight:600;color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:.22rem .85rem;background:var(--surface);white-space:nowrap}
+#topnav a:hover{background:var(--star-soft)}
+#topnav a.on{background:var(--star-soft);box-shadow:inset 0 0 0 1.5px var(--line)}
+#topnav a:active{box-shadow:inset 0 0 0 1.5px var(--line)}
+#auth-area{display:contents}
+#topnav .nav-feedback{background:var(--star-soft)}
 .top-actions{display:flex;gap:.5rem;align-items:center}
 .icon-btn{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;width:2.3rem;height:2.3rem;font-weight:700;cursor:pointer}
+.icon-btn:hover{background:var(--star-soft)}
 .ouvir-switch{display:flex;align-items:center;gap:.55rem;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:.3rem .4rem .3rem .9rem;cursor:pointer;font-family:var(--font);font-weight:600}
 .ouvir-track{width:3rem;height:1.55rem;border:1.5px solid var(--line);border-radius:999px;position:relative;background:var(--surface);flex:none}
 .ouvir-knob{position:absolute;top:50%;left:.18rem;transform:translateY(-50%);width:1.15rem;height:1.15rem;border:1.5px solid var(--line);border-radius:50%;background:var(--surface);color:var(--star);font-size:.65rem;display:flex;align-items:center;justify-content:center;transition:left .2s}
+.ouvir-switch:hover{background:var(--star-soft)}
 .ouvir-switch[aria-checked="true"]{background:var(--star-soft)}
 .ouvir-switch[aria-checked="true"] .ouvir-track{background:var(--star-soft)}
 .ouvir-switch[aria-checked="true"] .ouvir-knob{left:1.55rem;background:var(--star);color:#111}
@@ -67,13 +72,16 @@ main{max-width:1080px;margin:0 auto;padding:1.6rem 1.2rem 4rem}
 .topic:hover{box-shadow:0 4px 0 var(--star)}
 .section-label{font-size:1.3rem;font-weight:800;margin:2.2rem 0 .4rem}
 .btn{display:inline-block;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:.55rem 1.3rem;font-family:var(--font);font-weight:700;font-size:1rem;cursor:pointer;text-decoration:none;margin:.25rem .35rem .25rem 0}
-.btn:hover{background:var(--star-soft)}
+.btn:hover{background:var(--star-soft);box-shadow:0 3px 0 var(--star)}
+.btn:active{box-shadow:inset 0 0 0 1.5px var(--line)}
 .btn.primary{background:var(--ink);color:var(--bg)}
 body.dark .btn.primary{background:var(--star);color:#111;border-color:var(--star)}
 .btn.primary:hover{opacity:.88}
 .btn.small{padding:.3rem .9rem;font-size:.9rem}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .chip{display:inline-block;border:1.5px solid var(--line);border-radius:999px;padding:.3rem .95rem;margin:.2rem .3rem .2rem 0;cursor:pointer;background:var(--surface);color:var(--ink);font-family:var(--font);font-weight:600}
+.chip:hover:not(:disabled){background:var(--star-soft)}
+.chip:active:not(:disabled){box-shadow:inset 0 0 0 1.5px var(--line)}
 .chip.sel{background:var(--star-soft);box-shadow:inset 0 0 0 1.5px var(--line)}
 .chip:disabled{opacity:.4;cursor:not-allowed;text-decoration:line-through}
 label{display:block;font-weight:700;color:var(--ink);margin:.9rem 0 .3rem}
@@ -97,8 +105,8 @@ figcaption{font-size:.85rem;color:var(--muted);margin-top:.4rem}
 .steps{display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0}
 .step-dot{border:1.5px solid var(--line);border-radius:999px;padding:.2rem .8rem;font-weight:700;font-size:.88rem;color:var(--muted)}
 .step-dot.on{background:var(--star-soft);color:var(--ink)}
-.skill-row{display:block;width:100%;text-align:left;border:1.5px solid var(--soft);background:var(--surface);border-radius:14px;padding:.9rem 1.1rem;margin:.5rem 0;cursor:pointer;font-family:var(--font);color:var(--ink)}
-.skill-row:hover{border-color:var(--line)}
+.skill-row{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--surface);border-radius:14px;padding:.9rem 1.1rem;margin:.5rem 0;cursor:pointer;font-family:var(--font);color:var(--ink)}
+.skill-row:hover{background:var(--star-soft)}
 .skill-code{font-weight:800}
 .work-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem}
 .timer-bar-wrap{border:1.5px solid var(--line);border-radius:999px;height:2.6rem;overflow:hidden;background:var(--surface2)}
@@ -118,14 +126,18 @@ figcaption{font-size:.85rem;color:var(--muted);margin-top:.4rem}
 .alt-btn.sel{background:var(--star-soft);box-shadow:inset 0 0 0 1.5px var(--line)}
 #footer{border-top:1px solid var(--soft);padding:2rem 1.2rem;max-width:1080px;margin:0 auto}
 #footer p{font-size:.92rem}
+#footer .footer-nav{display:flex;flex-wrap:wrap;gap:.45rem;margin:1rem 0}
+#footer .footer-nav a{text-decoration:none;font-weight:600;color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:.22rem .85rem;background:var(--surface);white-space:nowrap}
+#footer .footer-nav a:hover{background:var(--star-soft)}
+#footer .footer-nav a:active{box-shadow:inset 0 0 0 1.5px var(--line)}
 #toast{position:fixed;left:50%;bottom:1.4rem;transform:translateX(-50%) translateY(200%);background:var(--ink);color:var(--bg);border-radius:999px;padding:.7rem 1.4rem;font-weight:700;z-index:70;transition:transform .3s;max-width:92vw;text-align:center}
 #toast.show{transform:translateX(-50%) translateY(0)}
 #print-area{display:none}
 .qr-box{text-align:center}
 .qr-box svg{width:170px;height:170px}
-details{border:1.5px solid var(--soft);border-radius:14px;padding:.9rem 1.1rem;margin:.6rem 0;background:var(--surface)}
+details{border:1.5px solid var(--line);border-radius:14px;padding:.9rem 1.1rem;margin:.6rem 0;background:var(--surface)}
 summary{font-weight:700;cursor:pointer;color:var(--ink)}
-@media (max-width:640px){ h1{font-size:1.55rem} .ouvir-label{display:none} #topnav{order:3;flex-basis:100%} }
+@media (max-width:640px){ h1{font-size:1.55rem} .ouvir-label{display:none} #topnav{order:3;flex-basis:100%} #topnav a,#footer .footer-nav a{padding:.18rem .7rem} }
 
 /* portão de entrada (e-mail antes de usar) */
 #f-entrada{max-width:680px}
@@ -149,7 +161,6 @@ summary{font-weight:700;cursor:pointer;color:var(--ink)}
   #print-area.pb .star{color:#111}
   @page{margin:1.7cm}
 }
-
 </style>
 </head>
 <body>
@@ -181,7 +192,7 @@ summary{font-weight:700;cursor:pointer;color:var(--ink)}
 <footer id="footer">
   <p><span class="wordmark">rampa</span><span class="star">★</span> <span class="beta-badge">beta fechado</span> — versão de teste, acesso por convite. Estamos testando com um grupo pequeno de professores: por favor, não compartilhe o link publicamente. Seu feedback molda a versão final.</p>
   <p>© RampaEdu. Os textos, as fichas, a estrutura e as ilustrações originais do Rampa são material próprio do Rampa: proibida a reprodução total ou parcial, a distribuição ou o uso comercial sem autorização prévia por escrito. O uso pessoal em sala de aula, com seus alunos, é permitido — é para isso que a ferramenta existe. Já as imagens livres do Wikimedia Commons seguem suas licenças Creative Commons (ou domínio público, quando indicado), com crédito e link da licença mantidos: quem reutilizar deve respeitar a licença de cada imagem. Para pedir autorização: <a href="mailto:profvictorleite@gmail.com">profvictorleite@gmail.com</a>.</p>
-  <p><a href="#/sobre">Sobre</a> · <a href="#/privacidade">Privacidade e reprodução</a> · <a href="#/creditos">Créditos e referências</a> · <a href="#/feedback">Enviar feedback</a></p>
+  <p class="footer-nav"><a href="#/sobre">Sobre</a><a href="#/privacidade">Privacidade e reprodução</a><a href="#/creditos">Créditos e referências</a><a href="#/feedback">Enviar feedback</a></p>
   <p>Sugestões ou críticas? Me manda um e-mail! <a href="mailto:profvictorleite@gmail.com">profvictorleite@gmail.com</a></p>
 </footer>
 
